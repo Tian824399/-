@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>愚人节测试：你的老年被骗指数是多少？</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .question-card{transition:all .5s ease-in-out;transform:translateX(0)}
+        .hidden-question{transform:translateX(100vw);opacity:0;position:absolute}
+        .option-hover:hover{background:#ffe0e0;transform:translateY(-2px)}
+        .option-selected{background: #fee2e2; border-color: #ef4444;}
+        .result-card{animation:popIn .6s cubic-bezier(.175,.885,.32,1.275)}
+        @keyframes popIn{0%{scale:.8;opacity:0}100%{scale:1;opacity:1}}
+        @keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+        body{max-width:100vw;overflow-x:hidden}
+        .progress-bar{height: 6px; background: #f3f4f6; border-radius: 3px; overflow: hidden; margin-bottom: 1rem;}
+        .progress-fill{height: 100%; background: #ef4444; transition: width .3s ease;}
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-blue-50 min-h-screen font-sans">
+<div class="max-w-md mx-auto p-4 pt-6 overflow-hidden relative">
+<div id="start-page" class="bg-white rounded-2xl shadow-lg p-6 mb-4 animate-fadeIn">
+<h1 class="text-2xl font-bold text-center text-red-500 mb-3">🎭 愚人节整活测试</h1>
+<div class="text-center text-gray-600 mb-6">
+<p>骗子骗术已升级</p><p>愚人节考考你防骗能力</p>
+<p class="font-medium mt-1">测测你老了会不会被骗？</p>
+</div>
+<div class="text-center">
+<img src="https://picsum.photos/id/1025/400/300" alt="防骗测试" class="rounded-xl mx-auto mb-6 h-48 w-full object-cover">
+<button id="start-btn" class="bg-red-500 hover:bg-red-600 transition-all text-white font-bold py-3 px-8 rounded-full shadow-md hover:shadow-lg">开始测试</button>
+</div>
+</div>
+
+<div id="questions-container" class="hidden">
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+  </div>
+<div class="question-card bg-white rounded-2xl shadow-lg p-6 mb-4" id="q1">
+<p class="text-lg font-semibold mb-4">1.晨练遇“神医”说你有病，卖800元药酒？</p>
+<img src="https://picsum.photos/id/1006/400/200" alt="神医卖药" class="rounded-xl w-full h-40 object-cover mb-4">
+<div class="space-y-3">
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="1">A.体检正常，转身就走</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="5">B.腰酸试试买一瓶</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="10">C.能刷医保直接买两瓶</button>
+</div>
+<p class="text-sm text-gray-400 mt-4 text-center">1/4</p>
+</div>
+
+<div class="question-card hidden-question bg-white rounded-2xl shadow-lg p-6 mb-4" id="q2">
+<p class="text-lg font-semibold mb-4">2.领鸡蛋送年化10%养老理财？</p>
+<img src="https://picsum.photos/id/1080/400/200" alt="养老理财" class="rounded-xl w-full h-40 object-cover mb-4">
+<div class="space-y-3">
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="1">A.领蛋不听理财</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="3">B.回家和子女商量</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="10">C.当场转账投资</button>
+</div>
+<p class="text-sm text-gray-400 mt-4 text-center">2/4</p>
+</div>
+
+<div class="question-card hidden-question bg-white rounded-2xl shadow-lg p-6 mb-4" id="q3">
+<p class="text-lg font-semibold mb-4">3.谎称孙子车祸急转手术费？</p>
+<img src="https://picsum.photos/id/1001/400/200" alt="紧急诈骗" class="rounded-xl w-full h-40 object-cover mb-4">
+<div class="space-y-3">
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="1">A.打电话核实绝不转钱</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="5">B.先转一半应急</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="10">C.立马转全部养老金</button>
+</div>
+<p class="text-sm text-gray-400 mt-4 text-center">3/4</p>
+</div>
+
+<div class="question-card hidden-question bg-white rounded-2xl shadow-lg p-6 mb-4" id="q4">
+<p class="text-lg font-semibold mb-4">4.网上交100领每月500养老补贴？</p>
+<img src="https://picsum.photos/id/1059/400/200" alt="养老补贴" class="rounded-xl w-full h-40 object-cover mb-4">
+<div class="space-y-3">
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="1">A.官方才靠谱，直接划走</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="3">B.问居委会再说</button>
+<button class="option-btn option-hover w-full text-left border border-gray-200 rounded-lg p-4 transition-all" data-score="10">C.赶紧交钱抢名额</button>
+</div>
+<p class="text-sm text-gray-400 mt-4 text-center">4/4</p>
+</div>
+</div>
+
+<div id="result-page" class="hidden result-card bg-white rounded-2xl shadow-lg p-6 mb-4">
+<h2 class="text-xl font-bold text-center mb-4" id="result-title"></h2>
+<div class="text-center mb-4">
+<img id="result-img" src="" alt="测试结果" class="rounded-xl w-full h-48 object-cover mb-4">
+<div class="py-2">
+  <p class="text-lg text-gray-700" id="result-desc"></p>
+</div>
+</div>
+<div class="space-y-3 mt-6">
+<button id="share-btn" class="w-full bg-green-500 hover:bg-green-600 transition-all text-white py-3 rounded-full font-medium">转发好友一起测试</button>
+<button id="restart-btn" class="w-full bg-gray-200 hover:bg-gray-300 transition-all py-3 rounded-full font-medium">重新测试</button>
+</div>
+<p class="text-xs text-gray-400 text-center mt-6">愚人节快乐｜养老诈骗不是玩笑，转给爸妈提醒注意防骗</p>
+</div>
+</div>
+
+<script>
+let totalScore=0,currentQuestion=1,totalQuestions=4;
+const resultConfig=[
+{
+  min:4,
+  max:10,
+  title:"✅被骗指数：10%",
+  desc:"骗子见你绕道走，警惕拉满，绝不乱掏钱！",
+  img:"https://picsum.photos/id/1029/400/300"
+},
+{
+  min:11,
+  max:25,
+  title:"⚠️被骗指数：50%",
+  desc:"容易心动但还会问家人，别轻易私下转账！",
+  img:"https://picsum.photos/id/1060/400/300"
+},
+{
+  min:26,
+  max:40,
+  title:"❗被骗指数：90%",
+  desc:"极易被养生/补贴/亲情骗局拿捏，务必多和子女沟通！",
+  img:"https://picsum.photos/id/1045/400/300"
+}
+];
+document.getElementById("start-btn").onclick=()=>{
+  document.getElementById("start-page").classList.add("hidden");
+  document.getElementById("questions-container").classList.remove("hidden");
+}
+document.querySelectorAll(".option-btn").forEach(btn=>{
+  btn.onclick=e=>{
+    // 移除同题其他选项选中状态
+    const parentDiv = e.target.closest('.space-y-3');
+    parentDiv.querySelectorAll('.option-btn').forEach(b=>b.classList.remove('option-selected'));
+    // 添加选中状态
+    e.target.classList.add("option-selected");
+    totalScore+=parseInt(e.target.dataset.score);
+    document.getElementById("q"+currentQuestion).classList.add("hidden-question");
+    currentQuestion++;
+    // 更新进度条
+    document.getElementById('progress-fill').style.width = `${(currentQuestion-1)*25}%`;
+    setTimeout(()=>{
+      currentQuestion>totalQuestions?showResult():document.getElementById("q"+currentQuestion).classList.remove("hidden-question");
+    }, 300)
+  }
+});
+function showResult(){
+  setTimeout(()=>{
+    document.getElementById("questions-container").classList.add("hidden");
+    document.getElementById("result-page").classList.remove("hidden");
+    let res=resultConfig.find(x=>totalScore>=x.min&&totalScore<=x.max);
+    document.getElementById("result-title").innerText=res.title;
+    document.getElementById("result-desc").innerText=res.desc;
+    document.getElementById("result-img").src=res.img;
+  }, 300)
+}
+document.getElementById("restart-btn").onclick=()=>{
+  totalScore=0;currentQuestion=1;
+  document.getElementById('progress-fill').style.width = '25%';
+  document.querySelectorAll(".question-card").forEach((q,i)=>i===0?q.classList.remove("hidden-question"):q.classList.add("hidden-question"));
+  document.querySelectorAll(".option-btn").forEach(b=>b.classList.remove("option-selected"));
+  document.getElementById("result-page").classList.add("hidden");
+  document.getElementById("questions-container").classList.remove("hidden");
+};
+document.getElementById("share-btn").onclick=()=>alert("点击右上角即可转发给好友/朋友圈哦！");
+</script>
+</body>
+</html>
